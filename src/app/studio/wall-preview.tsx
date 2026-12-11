@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createElement, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import { readStudioShare, studioShareUrl } from "@/lib/studio-share";
@@ -37,6 +37,7 @@ export function WallPreview({ artworks }: { artworks: Artwork[] }) {
   const [error, setError] = useState("");
   const viewerRef = useRef<HTMLElement | null>(null);
   const generation = useRef(0);
+  const autoPrepareStarted = useRef(false);
   const appleMobile = useSyncExternalStore(subscribe, isAppleMobile, serverAppleMobile);
   const origin = useSyncExternalStore(subscribe, getOrigin, serverOrigin);
   const selected = artworks.find((artwork) => artwork.id === selectedId);
@@ -69,7 +70,7 @@ export function WallPreview({ artworks }: { artworks: Artwork[] }) {
     };
   }, [preview]);
 
-  async function preparePreview() {
+  const preparePreview = useCallback(async () => {
     if (!selected || preparing) return;
     setError("");
     setPreview(null);
@@ -104,7 +105,16 @@ export function WallPreview({ artworks }: { artworks: Artwork[] }) {
     } finally {
       setPreparing(false);
     }
-  }
+  }, [selected, preparing, width]);
+
+  useEffect(() => {
+    if (!initial.autoPrepare || autoPrepareStarted.current) return;
+    const timer = window.setTimeout(() => {
+      autoPrepareStarted.current = true;
+      void preparePreview();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [initial.autoPrepare, preparePreview]);
 
   if (!artworks.length) {
     return <p className={styles.note}>Published artwork will appear here for wall previews.</p>;
@@ -126,12 +136,13 @@ export function WallPreview({ artworks }: { artworks: Artwork[] }) {
         <button className={styles.action} disabled={preparing} onClick={preparePreview} type="button">
           {preparing ? "Preparing preview..." : "Prepare wall preview"}
         </button>
+        {initial.autoPrepare && preview ? <p role="status">Preview ready. Scroll down and tap View on wall to start AR.</p> : null}
         {error ? <p role="alert">{error}</p> : null}
         <p className={styles.note}>Allow camera access, point at a well-lit wall, and follow the device prompts. Pinch to resize. iPhone may also offer floor placement.</p>
         {shareUrl ? (
           <details className={styles.wallShare}>
             <summary>Open this artwork on your phone</summary>
-            <p>Scan with your phone&apos;s camera, then tap Prepare wall preview and View on wall. If the link opens in another browser on iPhone, open it in Safari.</p>
+            <p>Scan with your phone&apos;s camera. The preview will prepare automatically; then tap View on wall. If the link opens in another browser on iPhone, open it in Safari.</p>
             <QRCodeSVG value={shareUrl} size={180} marginSize={4} title="Scan to open this artwork in the AR studio" />
             <p><a href={shareUrl}>Open this preview link</a></p>
             {new URL(origin).hostname === "localhost" || new URL(origin).hostname === "127.0.0.1" ? (

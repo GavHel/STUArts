@@ -84,7 +84,7 @@ is not used because it cannot access browser-generated model URLs. Device and
 browser support varies, and real-device placement still needs verification.
 In the wall preview, "Open this artwork on your phone" shows a QR code that
 preserves the selected published artwork and approximate width. Scan it on a
-phone, then prepare and launch the wall preview there. The code uses the
+phone; the preview prepares automatically, then tap to launch AR. The code uses the
 current site's address, so a phone must be able to reach it over HTTPS.
 Published artwork cards in Discover and artist profiles also link directly to
 that artwork in the wall preview.
