@@ -45,6 +45,26 @@ export default function CommissionPage({ searchParams }: CommissionPageProps) {
         <Suspense fallback={<p className={styles.note} role="status">Loading commission builder...</p>}>
           <SelectedArtist searchParams={searchParams} />
         </Suspense>
+        <section className={styles.commissionFaq} aria-labelledby="commission-faq-heading">
+          <p className={styles.eyebrow}>GOOD TO KNOW</p>
+          <h2 id="commission-faq-heading">Commission questions</h2>
+          <details>
+            <summary>How do I start a request?</summary>
+            <p>Visit an artist&apos;s profile and select Request a commission, then describe your idea, preferred size, and timeline.</p>
+          </details>
+          <details>
+            <summary>Is the estimate a final quote?</summary>
+            <p>No. The price and studio time are planning estimates, not a final quote or guaranteed timeline.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. You can submit as a guest. Sign in before submitting if you want to see the request status and any artist response in My Account.</p>
+          </details>
+          <details>
+            <summary>What happens after I submit?</summary>
+            <p>The request appears in the admin inbox and the assigned artist&apos;s workspace. Email notifications are not configured.</p>
+          </details>
+        </section>
       </div>
       <SiteFooter />
     </main>

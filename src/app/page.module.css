@@ -12,6 +12,7 @@
 
 .directoryIntro,
 .directory,
+.gettingStarted,
 .directoryNotice {
   width: min(100% - 88px, 1080px);
   margin: 0 auto;
@@ -46,6 +47,44 @@
 
 .directory {
   padding-bottom: 70px;
+}
+
+.gettingStarted {
+  margin-bottom: 70px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+}
+
+.gettingStarted h2 {
+  margin: 8px 0 22px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.gettingStartedSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 24px;
+}
+
+.gettingStartedSteps h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.gettingStartedSteps p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gettingStartedSteps a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .directoryNotice {
@@ -694,6 +733,7 @@
 @media (max-width: 760px) {
   .directoryIntro,
   .directory,
+  .gettingStarted,
   .directoryNotice {
     width: calc(100% - 48px);
   }
@@ -784,6 +824,7 @@
 @media (max-width: 540px) {
   .directoryIntro,
   .directory,
+  .gettingStarted,
   .directoryNotice {
     width: calc(100% - 40px);
   }
@@ -794,6 +835,11 @@
 
   .directory {
     padding-bottom: 48px;
+  }
+
+  .gettingStarted {
+    margin-bottom: 48px;
+    padding: 20px;
   }
 
   .artistGrid {

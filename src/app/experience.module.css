@@ -179,6 +179,38 @@
   background: #fffdf9;
 }
 
+.commissionFaq {
+  margin: 36px 0 55px;
+  padding: 22px;
+  border: 1px solid #e7ded3;
+  background: #fffdf9;
+}
+
+.commissionFaq h2 {
+  margin: 8px 0 16px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.commissionFaq details {
+  padding: 12px 0;
+  border-top: 1px solid #e7ded3;
+}
+
+.commissionFaq summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.commissionFaq details p {
+  margin: 9px 0 0;
+  color: #766f68;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .formCardHeader {
   margin-bottom: 17px;
   display: flex;
@@ -706,6 +738,69 @@
   background: #fbf3ee;
 }
 
+.favoritesControls {
+  margin: 0 0 19px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: #766f68;
+  font-size: 11px;
+}
+
+.sortControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sortControl select {
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid #e7ded3;
+  color: #514a44;
+  background: #fffdf9;
+  font: inherit;
+}
+
+.filterChip:disabled,
+.favoriteButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.favoritesError {
+  color: #9c3025;
+  font-size: 12px;
+}
+
+.sharedNotice {
+  margin: 0 0 16px;
+  color: #514a44;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sharedNotice a {
+  color: #87362c;
+  font-weight: 600;
+}
+
+.shareFeedback p {
+  margin: 10px 0 6px;
+  color: #514a44;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shareFeedback input {
+  width: min(100%, 500px);
+  padding: 8px;
+  border: 1px solid #d9c8be;
+  font: inherit;
+  font-size: 11px;
+}
+
 .searchBar .clearSearch {
   padding: 0 12px;
   border: 0;
@@ -734,9 +829,54 @@
 
 .workImage {
   height: 155px;
+  display: block;
   position: relative;
   overflow: hidden;
   background: #ded4c9;
+}
+
+.artworkBack {
+  margin: 30px 0 20px;
+  color: #87362c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.artworkDetail {
+  margin-bottom: 60px;
+}
+
+.artworkDetail .workCard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.artworkDetail .workImage {
+  height: auto;
+  min-height: 340px;
+}
+
+.artworkDetail .workImage img {
+  object-fit: contain;
+}
+
+.artworkDetail .workInfo {
+  padding: 28px;
+}
+
+.artworkDetail .workInfo h1 {
+  margin: 0 0 12px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+}
+
+.artworkDetail .workInfo p,
+.artworkDetail .workPrice,
+.artworkDetail .workInfo a,
+.artworkDetail .favoriteButton {
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .workInfo {
@@ -769,11 +909,26 @@
   font-weight: 600;
 }
 
+.workActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
 .workInfo a,
+.favoriteButton,
 .profilePending {
   color: #87362c;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 600;
+}
+
+.favoriteButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .studioIntro {
@@ -843,6 +998,23 @@
 
 .wallPreview .action {
   margin-top: 12px;
+}
+
+.wallShare {
+  margin-top: 18px;
+}
+
+.wallShare summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wallShare svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
 }
 
 .wallModel {

@@ -1,0 +1,126 @@
+.page {
+  min-height: 100vh;
+  color: #28231f;
+  background: #f8f5ef;
+}
+
+.content {
+  width: min(100% - 88px, 1080px);
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #766f68;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+}
+
+.intro {
+  max-width: 760px;
+  padding: 70px 0 56px;
+}
+
+.intro h1 {
+  margin: 14px 0 20px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.intro h1 em {
+  color: #87362c;
+  font-weight: 400;
+}
+
+.intro > p:not(.eyebrow),
+.values section > p:not(.eyebrow),
+.prototype > p:not(.eyebrow) {
+  color: #766f68;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.intro > p:not(.eyebrow) {
+  max-width: 590px;
+  margin: 0 0 24px;
+}
+
+.action {
+  min-height: 42px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #fffaf3;
+  background: #87362c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.action:hover {
+  background: #65271f;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+}
+
+.values section,
+.prototype {
+  padding: 28px;
+  border: 1px solid #e7ded3;
+  background: #fffdf9;
+}
+
+.values h2,
+.prototype h2 {
+  margin: 8px 0 14px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.values section > p:not(.eyebrow),
+.prototype > p:not(.eyebrow) {
+  margin: 0;
+}
+
+.prototype {
+  margin-top: 18px;
+  background: #f1e7dc;
+}
+
+.prototype > p:not(.eyebrow) {
+  max-width: 760px;
+  margin-bottom: 16px;
+}
+
+.prototype a {
+  color: #87362c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .content {
+    width: calc(100% - 40px);
+    padding-bottom: 48px;
+  }
+
+  .intro {
+    padding: 45px 0 38px;
+  }
+
+  .values section,
+  .prototype {
+    padding: 20px;
+  }
+}

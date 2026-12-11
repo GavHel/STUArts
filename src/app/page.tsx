@@ -15,12 +15,33 @@ export default function Home() {
         <p className={styles.eyebrow}>MEET THE PEOPLE BEHIND THE ART</p>
         <h1>Discover artists, <em>and their stories.</em></h1>
         <p>
-          Meet emerging artists in our community, explore their work, and find
-          someone to bring your next idea to life.
+          STUArts connects you with emerging artists. Explore their work,
+          preview art in your space, and share an idea for a custom commission.
         </p>
         <Link className={styles.primaryButton} href="/discover">
           Explore artwork <span aria-hidden="true">↗</span>
         </Link>
+      </section>
+      <section className={styles.gettingStarted} aria-labelledby="getting-started-heading">
+        <p className={styles.eyebrow}>A PLACE TO BEGIN</p>
+        <h2 id="getting-started-heading">How it works</h2>
+        <div className={styles.gettingStartedSteps}>
+          <div>
+            <h3>01 / Discover</h3>
+            <p>Browse artwork and get to know the artists behind it.</p>
+            <Link href="/discover">Explore artwork <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div>
+            <h3>02 / Preview</h3>
+            <p>See how a piece might look on your wall with your phone.</p>
+            <Link href="/studio">Visit AR Studio <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div>
+            <h3>03 / Create</h3>
+            <p>Choose an artist and send a request for a custom piece.</p>
+            <Link href="/commission">Start a commission <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
       </section>
       <Suspense fallback={<p className={styles.directoryNotice} role="status">Loading artists...</p>}>
         <ArtistDirectory />

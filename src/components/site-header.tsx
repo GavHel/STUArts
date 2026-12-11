@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./site-header.module.css";
 
 type SiteHeaderProps = {
-  active?: "artists" | "discover" | "commission" | "studio" | "account";
+  active?: "artists" | "discover" | "commission" | "studio" | "about" | "account";
 };
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
   { id: "discover", label: "Discover", href: "/discover" },
   { id: "commission", label: "Commission", href: "/commission" },
   { id: "studio", label: "AR Studio", href: "/studio" },
+  { id: "about", label: "About", href: "/about" },
   { id: "account", label: "Account", href: "/account" },
 ] as const;
 

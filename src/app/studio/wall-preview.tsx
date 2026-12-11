@@ -1,6 +1,9 @@
 "use client";
 
 import { createElement, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { QRCodeSVG } from "qrcode.react";
+import { readStudioShare, studioShareUrl } from "@/lib/studio-share";
 import styles from "../experience.module.css";
 
 type Artwork = { id: string; title: string; artist: string; image: string };
@@ -10,6 +13,8 @@ const subscribe = () => () => {};
 const isAppleMobile = () => /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const serverAppleMobile = () => false;
+const getOrigin = () => window.location.origin;
+const serverOrigin = () => "";
 
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -22,15 +27,20 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 }
 
 export function WallPreview({ artworks }: { artworks: Artwork[] }) {
-  const [selectedId, setSelectedId] = useState(artworks[0]?.id ?? "");
-  const [width, setWidth] = useState(24);
+  const searchParams = useSearchParams();
+  const [initial] = useState(() => readStudioShare(searchParams, artworks.map((artwork) => artwork.id)));
+  const [selectedId, setSelectedId] = useState(initial.artworkId);
+  const [width, setWidth] = useState(initial.width);
+  const [artworkUnavailable, setArtworkUnavailable] = useState(initial.artworkUnavailable);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [error, setError] = useState("");
   const viewerRef = useRef<HTMLElement | null>(null);
   const generation = useRef(0);
   const appleMobile = useSyncExternalStore(subscribe, isAppleMobile, serverAppleMobile);
+  const origin = useSyncExternalStore(subscribe, getOrigin, serverOrigin);
   const selected = artworks.find((artwork) => artwork.id === selectedId);
+  const shareUrl = origin && selected ? studioShareUrl(origin, selected.id, width) : "";
 
   useEffect(() => () => { generation.current += 1; }, []);
 
@@ -107,16 +117,29 @@ export function WallPreview({ artworks }: { artworks: Artwork[] }) {
         <h2 id="wall-preview-title">View published art on your wall</h2>
         <p>Choose an artwork and an approximate width, then prepare the preview on your phone. The size is not the artwork&apos;s actual dimensions.</p>
         <label className={styles.wallLabel} htmlFor="wall-artwork">Artwork</label>
-        <select id="wall-artwork" value={selectedId} disabled={preparing} onChange={(event) => { setSelectedId(event.target.value); setPreview(null); setError(""); }}>
+        <select id="wall-artwork" value={selectedId} disabled={preparing} onChange={(event) => { setSelectedId(event.target.value); setArtworkUnavailable(false); setPreview(null); setError(""); }}>
           {artworks.map((artwork) => <option key={artwork.id} value={artwork.id}>{artwork.title} — {artwork.artist}</option>)}
         </select>
+        {artworkUnavailable ? <p role="status">The shared artwork is no longer available. Choose another artwork to continue.</p> : null}
         <label className={styles.wallLabel} htmlFor="wall-width">Approximate width: {width} inches</label>
         <input id="wall-width" type="range" min="12" max="48" step="1" value={width} disabled={preparing} onChange={(event) => { setWidth(Number(event.target.value)); setPreview(null); setError(""); }} />
         <button className={styles.action} disabled={preparing} onClick={preparePreview} type="button">
           {preparing ? "Preparing preview..." : "Prepare wall preview"}
         </button>
         {error ? <p role="alert">{error}</p> : null}
-        <p className={styles.note}>Use Safari on iPhone or a supported Android browser with ARCore. Allow camera access, point at a well-lit wall, and follow the device prompts. Pinch to resize. iPhone may also offer floor placement.</p>
+        <p className={styles.note}>Allow camera access, point at a well-lit wall, and follow the device prompts. Pinch to resize. iPhone may also offer floor placement.</p>
+        {shareUrl ? (
+          <details className={styles.wallShare}>
+            <summary>Open this artwork on your phone</summary>
+            <p>Scan with your phone&apos;s camera, then tap Prepare wall preview and View on wall. If the link opens in another browser on iPhone, open it in Safari.</p>
+            <QRCodeSVG value={shareUrl} size={180} marginSize={4} title="Scan to open this artwork in the AR studio" />
+            <p><a href={shareUrl}>Open this preview link</a></p>
+            {new URL(origin).hostname === "localhost" || new URL(origin).hostname === "127.0.0.1" ? (
+              <p>For a phone to open this link, use the deployed site or a phone-accessible HTTPS address.</p>
+            ) : null}
+          </details>
+        ) : null}
+        <p className={styles.note}><strong>Phone requirements:</strong> iPhone with Safari, or Android with ARCore and a browser that supports WebXR. AR availability varies by device.</p>
       </div>
       {preview ? (
         <div className={styles.wallViewer}>

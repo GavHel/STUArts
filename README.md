@@ -1,7 +1,8 @@
 # STUArts
 
 STUArts is a Next.js app for discovering student artists, previewing artwork,
-and submitting commission requests. The admin workspace is available at
+and submitting commission requests. The project mission and prototype
+limitations are described at `/about`. The admin workspace is available at
 `/admin`.
 
 ## Local setup
@@ -41,6 +42,12 @@ restricted by `ADMIN_EMAILS`. Public
 read access is limited to published records; privileged database access stays
 server-side. Published artists and artwork appear on `/discover`, with an
 artist directory at `/` and an individual profile at `/artists/<slug>`.
+Visitors can save published artwork and filter to saved pieces on Discover or
+an artist profile. Favorites are stored in the current browser on that device,
+not in an account; clearing browser storage removes them.
+Artwork cards link to a larger detail view and can be sorted by price or
+newest first. Their share links open the selected published artwork. The
+commission page explains estimates, accounts, and follow-up in its FAQ.
 To start a commission, choose an artist and use the request link on their
 profile. The request is assigned to that artist.
 
@@ -64,7 +71,7 @@ and uploads whose database save fails may remain in the private storage bucket.
 npm run lint
 npm run build
 npm audit --omit=dev
-node --experimental-strip-types --test tests/artwork-image-validation.test.mjs tests/artwork-upload-routes.test.mjs tests/wall-artwork-model.test.mjs tests/discover-gallery.test.mjs tests/commission-notifications.test.mjs
+node --experimental-strip-types --test tests/artwork-image-validation.test.mjs tests/artwork-upload-routes.test.mjs tests/wall-artwork-model.test.mjs tests/studio-share.test.mjs tests/discover-gallery.test.mjs tests/commission-notifications.test.mjs
 ```
 
 The studio includes the original sample room preview and an experimental
@@ -75,6 +82,12 @@ generation. iPhone uses Safari and AR Quick Look, which can also offer floor
 placement; supported Android devices use WebXR and ARCore. Android Scene Viewer
 is not used because it cannot access browser-generated model URLs. Device and
 browser support varies, and real-device placement still needs verification.
+In the wall preview, "Open this artwork on your phone" shows a QR code that
+preserves the selected published artwork and approximate width. Scan it on a
+phone, then prepare and launch the wall preview there. The code uses the
+current site's address, so a phone must be able to reach it over HTTPS.
+Published artwork cards in Discover and artist profiles also link directly to
+that artwork in the wall preview.
 
 To test on a phone on the same local network, start Next.js using the
 computer's local network IP address (replace the example address):
